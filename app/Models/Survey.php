@@ -211,7 +211,7 @@ class Survey extends Model
 
     public function scopeForUser(Builder $query, ?User $user): Builder
     {
-        if (! $user || $user->isSuperAdmin() || $user->isKepala()) {
+        if (! $user || $user->isAdmin()) {
             return $query;
         }
 
@@ -241,11 +241,11 @@ class Survey extends Model
             return false;
         }
 
-        if ($user->isSuperAdmin()) {
+        if ($user->isAdmin()) {
             return true;
         }
 
-        return in_array($user->role, [User::ROLE_KETUA_TIM, User::ROLE_OPERATOR], true) && $this->isHandledBy($user);
+        return in_array($user->role, [User::ROLE_KETUA_TIM, User::ROLE_ANGGOTA], true) && $this->isHandledBy($user);
     }
 
     public function scopeFilterStatus(Builder $query, string $status): Builder

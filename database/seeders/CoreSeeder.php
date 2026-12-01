@@ -56,39 +56,27 @@ class CoreSeeder extends Seeder
             $teams[$data['code']] = Team::updateOrCreate(['code' => $data['code']], $data + ['is_active' => true]);
         }
 
-        $admin = User::updateOrCreate(
+        User::updateOrCreate(
             ['username' => 'admin'],
             [
                 'name' => 'Administrator Sistem',
                 'email' => 'admin@nunukan.bps.go.id',
                 'password' => Hash::make('admin123'),
-                'role' => User::ROLE_SUPER_ADMIN,
+                'role' => User::ROLE_ADMIN,
                 'jabatan' => 'Administrator Aplikasi',
                 'is_active' => true,
             ]
         );
 
-        User::updateOrCreate(
-            ['username' => 'kepala'],
-            [
-                'name' => 'Kepala BPS Kabupaten Nunukan',
-                'email' => 'kepala@nunukan.bps.go.id',
-                'password' => Hash::make('kepala123'),
-                'role' => User::ROLE_KEPALA,
-                'jabatan' => 'Kepala Badan Pusat Statistik Kabupaten Nunukan',
-                'is_active' => true,
-            ]
-        );
-
         $teamUsers = [
-            'TSS' => ['Ketua Tim Statistik Sosial', 'Operator Statistik Sosial', 'Sosial'],
-            'TSP' => ['Ketua Tim Statistik Produksi', 'Operator Statistik Produksi', 'Produksi'],
-            'TNW' => ['Ketua Tim Neraca Wilayah dan Analisis Statistik', 'Operator Neraca Wilayah', 'Neraca'],
-            'TIPDS' => ['Ketua Tim Integrasi Pengolahan dan Diseminasi Statistik', 'Operator Pengolahan Data', 'IPDS'],
-            'TUK' => ['Ketua Tim Umum dan Kepegawaian', 'Operator Umum dan Keuangan', 'Umum'],
+            'TSS' => ['Ketua Tim Statistik Sosial', 'Anggota Statistik Sosial', 'Sosial'],
+            'TSP' => ['Ketua Tim Statistik Produksi', 'Anggota Statistik Produksi', 'Produksi'],
+            'TNW' => ['Ketua Tim Neraca Wilayah dan Analisis Statistik', 'Anggota Neraca Wilayah', 'Neraca'],
+            'TIPDS' => ['Ketua Tim Integrasi Pengolahan dan Diseminasi Statistik', 'Anggota Pengolahan Data', 'IPDS'],
+            'TUK' => ['Ketua Tim Umum dan Kepegawaian', 'Anggota Umum dan Keuangan', 'Umum'],
         ];
 
-        foreach ($teamUsers as $code => [$leaderName, $operatorName, $slug]) {
+        foreach ($teamUsers as $code => [$leaderName, $memberName, $slug]) {
             $leader = User::updateOrCreate(
                 ['username' => 'ketua.'.strtolower($slug)],
                 [
@@ -102,13 +90,13 @@ class CoreSeeder extends Seeder
                 ]
             );
 
-            $operator = User::updateOrCreate(
-                ['username' => 'operator.'.strtolower($slug)],
+            $member = User::updateOrCreate(
+                ['username' => 'anggota.'.strtolower($slug)],
                 [
-                    'name' => $operatorName,
-                    'email' => 'operator.'.strtolower($slug).'@nunukan.bps.go.id',
-                    'password' => Hash::make('operator123'),
-                    'role' => User::ROLE_OPERATOR,
+                    'name' => $memberName,
+                    'email' => 'anggota.'.strtolower($slug).'@nunukan.bps.go.id',
+                    'password' => Hash::make('anggota123'),
+                    'role' => User::ROLE_ANGGOTA,
                     'team_id' => $teams[$code]->id,
                     'jabatan' => 'Anggota '.$teams[$code]->name,
                     'is_active' => true,
@@ -117,16 +105,16 @@ class CoreSeeder extends Seeder
 
             $teams[$code]->update(['leader_id' => $leader->id]);
 
-            foreach ([$leader, $operator] as $member) {
+            foreach ([$leader, $member] as $teamUser) {
                 $teams[$code]->members()->syncWithoutDetaching([
-                    $member->id => [
-                        'role_in_team' => $member->role === User::ROLE_KETUA_TIM ? 'Ketua Tim' : 'Anggota',
+                    $teamUser->id => [
+                        'role_in_team' => $teamUser->role === User::ROLE_KETUA_TIM ? 'Ketua Tim' : 'Anggota',
                         'joined_at' => now()->startOfYear()->toDateString(),
                     ],
                 ]);
             }
         }
 
-        $this->command?->info('Akun utama dibuat: admin, kepala, ketua.*, operator.*');
+        $this->command?->info('Akun utama dibuat: admin, ketua.*, anggota.*');
     }
 }

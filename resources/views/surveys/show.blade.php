@@ -35,7 +35,7 @@
                     <x-icon name="plus" :size="15" /> Tambah Realisasi
                 </button>
             @endif
-            @if($canUpdate && ! $user->isOperator() && ! in_array($survey->status, [\App\Models\Survey::STATUS_COMPLETED], true))
+            @if($canUpdate && ! $user->isAnggota() && ! in_array($survey->status, [\App\Models\Survey::STATUS_COMPLETED], true))
                 <form method="POST" action="{{ route('surveys.complete', $survey) }}" data-confirm="Tandai kegiatan ini sebagai selesai?">
                     @csrf
                     <button type="submit" class="btn btn-outline-primary">
@@ -43,13 +43,13 @@
                     </button>
                 </form>
             @endif
-            @if($user->isSuperAdmin() && $survey->status === \App\Models\Survey::STATUS_COMPLETED)
+            @if($user->isAdmin() && $survey->status === \App\Models\Survey::STATUS_COMPLETED)
                 <form method="POST" action="{{ route('surveys.reopen', $survey) }}" data-confirm="Buka kembali kegiatan ini agar dapat diperbarui?">
                     @csrf
                     <button type="submit" class="btn btn-outline-secondary">Buka Kembali</button>
                 </form>
             @endif
-            @if($user->isSuperAdmin())
+            @if($user->isAdmin())
                 <a href="{{ route('surveys.edit', $survey) }}" class="btn btn-outline-secondary">
                     <x-icon name="pencil" :size="14" /> Edit
                 </a>
@@ -248,7 +248,7 @@
                         <h2>Penilaian Tim</h2>
                         <div class="panel-sub">{{ $survey->team?->name ?? 'Tanpa tim' }}</div>
                     </div>
-                    @if($user->isSuperAdmin() && $survey->team)
+                    @if($user->isAdmin() && $survey->team)
                         <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#assessmentModal">
                             <x-icon name="award" :size="13" /> Nilai
                         </button>
@@ -397,7 +397,7 @@
     @endif
 
     {{-- Modal penilaian --}}
-    @if($user->isSuperAdmin() && $survey->team)
+    @if($user->isAdmin() && $survey->team)
         <div class="modal fade" id="assessmentModal" tabindex="-1" aria-labelledby="assessmentModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">

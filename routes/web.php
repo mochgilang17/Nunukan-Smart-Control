@@ -31,7 +31,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Monitoring survei
     Route::get('/surveys', [SurveyController::class, 'index'])->name('surveys.index');
-    Route::middleware('role:super_admin')->group(function () {
+    Route::middleware('role:admin')->group(function () {
         Route::get('/surveys/create', [SurveyController::class, 'create'])->name('surveys.create');
         Route::post('/surveys', [SurveyController::class, 'store'])->name('surveys.store');
         Route::get('/surveys/{survey}/edit', [SurveyController::class, 'edit'])->name('surveys.edit');
@@ -40,17 +40,17 @@ Route::middleware(['auth', 'active'])->group(function () {
     });
     Route::get('/surveys/{survey}', [SurveyController::class, 'show'])->name('surveys.show');
     Route::patch('/surveys/{survey}/catatan', [SurveyController::class, 'updateNotes'])
-        ->middleware('role:super_admin,ketua_tim,operator')->name('surveys.notes');
+        ->middleware('role:admin,ketua_tim,anggota')->name('surveys.notes');
     Route::post('/surveys/{survey}/realisasi', [RealizationController::class, 'store'])
-        ->middleware('role:super_admin,ketua_tim,operator')->name('surveys.realization');
+        ->middleware('role:admin,ketua_tim,anggota')->name('surveys.realization');
     Route::post('/surveys/{survey}/selesai', [SurveyController::class, 'markCompleted'])
-        ->middleware('role:super_admin,ketua_tim')->name('surveys.complete');
+        ->middleware('role:admin,ketua_tim')->name('surveys.complete');
     Route::post('/surveys/{survey}/buka-kembali', [SurveyController::class, 'reopen'])
-        ->middleware('role:super_admin')->name('surveys.reopen');
+        ->middleware('role:admin')->name('surveys.reopen');
 
     // Tim
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
-    Route::middleware('role:super_admin')->group(function () {
+    Route::middleware('role:admin')->group(function () {
         Route::get('/teams/create', [TeamController::class, 'create'])->name('teams.create');
         Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
         Route::get('/teams/{team}/edit', [TeamController::class, 'edit'])->name('teams.edit');
@@ -64,7 +64,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Leaderboard
     Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');
     Route::post('/leaderboard/hitung-ulang', [LeaderboardController::class, 'refresh'])
-        ->middleware('role:super_admin')->name('leaderboard.refresh');
+        ->middleware('role:admin')->name('leaderboard.refresh');
 
     // Laporan dan ekspor
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
@@ -72,7 +72,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/reports/export/pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
 
     // Manajemen pengguna dan administrasi
-    Route::middleware('role:super_admin')->group(function () {
+    Route::middleware('role:admin')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
@@ -94,5 +94,5 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::patch('/settings/profil', [SettingsController::class, 'updateProfile'])->name('settings.profile');
     Route::patch('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
     Route::put('/settings/bobot', [SettingsController::class, 'updateWeights'])
-        ->middleware('role:super_admin')->name('settings.weights');
+        ->middleware('role:admin')->name('settings.weights');
 });

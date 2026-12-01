@@ -90,7 +90,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge-role {{ $user->isSuperAdmin() ? 'admin' : '' }}">{{ $user->roleLabel() }}</span>
+                                    <span class="badge-role {{ $user->isAdmin() ? 'admin' : '' }}">{{ $user->roleLabel() }}</span>
                                     @if($user->jabatan)
                                         <span class="row-sub">{{ $user->jabatan }}</span>
                                     @endif
@@ -171,6 +171,6 @@
     </div>
 
     <div class="helper-note mt-3">
-        <strong>Keamanan akun:</strong> pengguna yang dinonaktifkan tidak dapat masuk ke aplikasi, namun seluruh riwayat aktivitasnya tetap tersimpan. Reset kata sandi hanya dapat dilakukan oleh Super Admin.
+        <strong>Keamanan akun:</strong> pengguna yang dinonaktifkan tidak dapat masuk ke aplikasi, namun seluruh riwayat aktivitasnya tetap tersimpan. Reset kata sandi hanya dapat dilakukan oleh Admin.
     </div>
 @endsection

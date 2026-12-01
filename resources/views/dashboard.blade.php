@@ -21,7 +21,7 @@
             <a href="{{ route('one-dashboard.index', ['period' => $period]) }}" class="btn btn-outline-secondary btn-sm">
                 <x-icon name="layers" :size="14" /> One Dashboard
             </a>
-            @if(auth()->user()->isSuperAdmin())
+            @if(auth()->user()->isAdmin())
                 <a href="{{ route('surveys.create') }}" class="btn btn-primary btn-sm">
                     <x-icon name="plus" :size="14" /> Tambah Survei
                 </a>

@@ -102,10 +102,9 @@
                     <summary>Akun demo lingkungan pengembangan</summary>
                     <div class="demo-body">
                         <table>
-                            <tr><td>Super Admin</td><td>admin / admin123</td></tr>
-                            <tr><td>Kepala BPS</td><td>kepala / kepala123</td></tr>
+                            <tr><td>Admin</td><td>admin / admin123</td></tr>
                             <tr><td>Ketua Tim</td><td>ketua.sosial / ketua123</td></tr>
-                            <tr><td>Operator</td><td>operator.sosial / operator123</td></tr>
+                            <tr><td>Anggota Tim</td><td>anggota.sosial / anggota123</td></tr>
                         </table>
                     </div>
                 </details>

@@ -25,7 +25,7 @@
             <h1>Akses Ditolak</h1>
             <p>
                 Akun Anda tidak memiliki hak akses untuk membuka halaman ini.
-                Hubungi Super Admin apabila akses ini diperlukan untuk pekerjaan Anda.
+                Hubungi Admin apabila akses ini diperlukan untuk pekerjaan Anda.
             </p>
             <div class="d-grid gap-2">
                 <a href="{{ url('/dashboard') }}" class="btn btn-primary justify-content-center">Kembali ke Dashboard</a>

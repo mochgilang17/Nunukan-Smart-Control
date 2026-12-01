@@ -42,7 +42,7 @@
                     @endforeach
                 </select>
             </form>
-            @if($user->isSuperAdmin())
+            @if($user->isAdmin())
                 <a href="{{ route('teams.edit', $team) }}" class="btn btn-outline-secondary">
                     <x-icon name="pencil" :size="14" /> Edit Tim
                 </a>
@@ -154,7 +154,7 @@
                                             @if($team->leader_id === $member->id) &middot; Ketua Tim @endif
                                         </span>
                                     </span>
-                                    @if($user->isSuperAdmin() && $team->leader_id !== $member->id)
+                                    @if($user->isAdmin() && $team->leader_id !== $member->id)
                                         <form method="POST" action="{{ route('teams.members.remove', [$team, $member]) }}" data-confirm="Keluarkan {{ $member->name }} dari tim?">
                                             @csrf
                                             @method('DELETE')
@@ -168,7 +168,7 @@
                         </div>
                     @endif
 
-                    @if($user->isSuperAdmin() && $availableUsers->isNotEmpty())
+                    @if($user->isAdmin() && $availableUsers->isNotEmpty())
                         <form method="POST" action="{{ route('teams.members.add', $team) }}" class="mt-3">
                             @csrf
                             <label for="user_id" class="form-label">Tambah Anggota</label>
@@ -196,7 +196,7 @@
                         <h2>Penilaian Kinerja</h2>
                         <div class="panel-sub">Periode {{ $period }}</div>
                     </div>
-                    @if($user->isSuperAdmin())
+                    @if($user->isAdmin())
                         <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#teamAssessmentModal">
                             <x-icon name="award" :size="13" /> {{ $assessment ? 'Ubah Nilai' : 'Input Nilai' }}
                         </button>
@@ -297,7 +297,7 @@
         </div>
     </div>
 
-    @if($user->isSuperAdmin())
+    @if($user->isAdmin())
         <div class="modal fade" id="teamAssessmentModal" tabindex="-1" aria-labelledby="teamAssessmentLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">

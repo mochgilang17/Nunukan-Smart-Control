@@ -14,7 +14,7 @@
         ['label' => 'Laporan & Tren', 'route' => 'reports.index', 'icon' => 'chart', 'active' => request()->routeIs('reports.*')],
     ];
     $administration = [];
-    if ($user->isSuperAdmin()) {
+    if ($user->isAdmin()) {
         $administration[] = ['label' => 'Manajemen Pengguna', 'route' => 'users.index', 'icon' => 'user-cog', 'active' => request()->routeIs('users.*')];
         $administration[] = ['label' => 'Riwayat Aktivitas', 'route' => 'logs.index', 'icon' => 'activity', 'active' => request()->routeIs('logs.*')];
     }

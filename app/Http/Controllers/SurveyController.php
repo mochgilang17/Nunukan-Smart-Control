@@ -57,7 +57,7 @@ class SurveyController extends Controller
     public function create()
     {
         $teams = Team::query()->active()->with('leader')->orderBy('name')->get();
-        $leaders = User::query()->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_SUPER_ADMIN])->where('is_active', true)->orderBy('name')->get();
+        $leaders = User::query()->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_ADMIN])->where('is_active', true)->orderBy('name')->get();
         $periods = Survey::periodOptions();
         $survey = new Survey([
             'period' => now()->year,
@@ -146,7 +146,7 @@ class SurveyController extends Controller
     public function edit(Survey $survey)
     {
         $teams = Team::query()->active()->orderBy('name')->get();
-        $leaders = User::query()->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_SUPER_ADMIN])->where('is_active', true)->orderBy('name')->get();
+        $leaders = User::query()->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_ADMIN])->where('is_active', true)->orderBy('name')->get();
         $periods = Survey::periodOptions();
         $supportingIds = $survey->assignments()->pluck('team_id')->all();
 
@@ -216,7 +216,7 @@ class SurveyController extends Controller
     public function markCompleted(Request $request, Survey $survey, SurveyProgressService $service)
     {
         abort_unless($survey->canBeUpdatedBy($request->user()), 403);
-        abort_unless($request->user()->isSuperAdmin() || $request->user()->isKetuaTim(), 403);
+        abort_unless($request->user()->isAdmin() || $request->user()->isKetuaTim(), 403);
 
         $service->markCompleted($survey, $request->user());
 

@@ -5,7 +5,7 @@
 
 @php
     $user = auth()->user();
-    $isAdmin = $user->isSuperAdmin();
+    $isAdmin = $user->isAdmin();
     $tabs = [
         ['key' => 'profil', 'label' => 'Profil Saya', 'icon' => 'user-cog'],
         ['key' => 'keamanan', 'label' => 'Keamanan', 'icon' => 'lock'],
@@ -71,7 +71,7 @@
                             <div class="col-md-5">
                                 <label for="username" class="form-label">Username</label>
                                 <input type="text" class="form-control" id="username" value="{{ $user->username }}" readonly>
-                                <div class="form-text">Username hanya dapat diubah oleh Super Admin.</div>
+                                <div class="form-text">Username hanya dapat diubah oleh Admin.</div>
                             </div>
                             <div class="col-12">
                                 <label for="email" class="form-label">Email <span class="req">*</span></label>
@@ -174,7 +174,7 @@
                 </div>
 
                 <div class="helper-note">
-                    Bila kata sandi tidak dapat diubah karena lupa kata sandi lama, hubungi Super Admin untuk melakukan reset kata sandi.
+                    Bila kata sandi tidak dapat diubah karena lupa kata sandi lama, Hubungi Admin untuk melakukan reset kata sandi.
                 </div>
             </div>
         </div>

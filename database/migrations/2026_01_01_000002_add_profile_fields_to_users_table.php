@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('username', 50)->nullable()->unique()->after('name');
-            $table->string('role', 20)->default('operator')->after('password');
+            $table->string('role', 20)->default('anggota')->after('password');
             $table->foreignId('team_id')->nullable()->after('role')->constrained('teams')->nullOnDelete();
             $table->string('jabatan', 100)->nullable()->after('team_id');
             $table->string('phone', 25)->nullable()->after('jabatan');

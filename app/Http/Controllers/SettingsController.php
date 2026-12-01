@@ -40,7 +40,7 @@ class SettingsController extends Controller
             $tab = 'profil';
         }
 
-        if (! $request->user()->isSuperAdmin() && in_array($tab, ['bobot', 'penilaian', 'import', 'sistem'], true)) {
+        if (! $request->user()->isAdmin() && in_array($tab, ['bobot', 'penilaian', 'import', 'sistem'], true)) {
             $tab = 'profil';
         }
 

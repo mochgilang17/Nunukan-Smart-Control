@@ -26,7 +26,7 @@
                     <x-icon name="filter" :size="14" /> Terapkan
                 </button>
             </form>
-            @if(auth()->user()->isSuperAdmin())
+            @if(auth()->user()->isAdmin())
                 <form method="POST" action="{{ route('leaderboard.refresh') }}" data-confirm="Hitung ulang dan simpan nilai SPS untuk periode ini?">
                     @csrf
                     <input type="hidden" name="period" value="{{ $period }}">
@@ -215,7 +215,7 @@
                 <div class="col-lg-5">
                     <div class="helper-note">
                         <strong>Ketepatan waktu</strong> dihitung dari perbandingan progres aktual dengan jadwal linier antara tanggal mulai dan deadline.
-                        Nilai <strong>kualitas</strong> dan <strong>kedisiplinan pelaporan</strong> diisi oleh Super Admin melalui halaman detail tim.
+                        Nilai <strong>kualitas</strong> dan <strong>kedisiplinan pelaporan</strong> diisi oleh Admin melalui halaman detail tim.
                     </div>
                 </div>
             </div>

@@ -18,7 +18,7 @@
                     @endforeach
                 </select>
             </form>
-            @if(auth()->user()->isSuperAdmin())
+            @if(auth()->user()->isAdmin())
                 <a href="{{ route('teams.create') }}" class="btn btn-primary">
                     <x-icon name="plus" :size="15" /> Tambah Tim
                 </a>
@@ -90,7 +90,7 @@
                                     <a href="{{ route('teams.show', [$team, 'period' => $period]) }}" class="btn-icon" title="Detail tim">
                                         <x-icon name="eye" :size="15" />
                                     </a>
-                                    @if(auth()->user()->isSuperAdmin())
+                                    @if(auth()->user()->isAdmin())
                                         <a href="{{ route('teams.edit', $team) }}" class="btn-icon" title="Edit tim">
                                             <x-icon name="pencil" :size="14" />
                                         </a>

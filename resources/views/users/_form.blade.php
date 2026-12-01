@@ -23,7 +23,7 @@
                         </div>
                         <div class="col-md-5">
                             <label for="username" class="form-label">Username <span class="req">*</span></label>
-                            <input type="text" class="form-control @error('username') is-invalid @enderror" id="username" name="username" value="{{ old('username', $user->username) }}" maxlength="50" placeholder="contoh: operator.sosial" required>
+                            <input type="text" class="form-control @error('username') is-invalid @enderror" id="username" name="username" value="{{ old('username', $user->username) }}" maxlength="50" placeholder="contoh: anggota.sosial" required>
                             @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-12">
@@ -114,19 +114,15 @@
                 </div>
                 <div class="panel-body">
                     <div class="mb-3">
-                        <div class="section-label mb-1">Super Admin</div>
+                        <div class="section-label mb-1">Admin</div>
                         <p class="small-muted mb-0">Mengelola seluruh data, pengguna, tim, survei, target, deadline, dan indikator penilaian.</p>
-                    </div>
-                    <div class="mb-3">
-                        <div class="section-label mb-1">Kepala BPS</div>
-                        <p class="small-muted mb-0">Melihat seluruh dashboard, kegiatan survei, ranking tim, laporan, dan evaluasi tanpa mengubah data operasional.</p>
                     </div>
                     <div class="mb-3">
                         <div class="section-label mb-1">Ketua Tim</div>
                         <p class="small-muted mb-0">Memantau kegiatan timnya, memperbarui realisasi, mengisi laporan perkembangan, dan melihat penilaian tim.</p>
                     </div>
                     <div>
-                        <div class="section-label mb-1">Operator</div>
+                        <div class="section-label mb-1">Anggota Tim</div>
                         <p class="small-muted mb-0">Memperbarui realisasi sesuai penugasan, mengisi laporan kegiatan, serta melihat target dan progres pekerjaan.</p>
                     </div>
                 </div>

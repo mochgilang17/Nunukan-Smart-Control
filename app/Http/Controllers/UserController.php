@@ -45,7 +45,7 @@ class UserController extends Controller
     public function create()
     {
         return view('users.create', [
-            'user' => new User(['role' => User::ROLE_OPERATOR, 'is_active' => true]),
+            'user' => new User(['role' => User::ROLE_ANGGOTA, 'is_active' => true]),
             'roles' => User::ROLES,
             'teams' => Team::query()->orderBy('name')->get(),
         ]);
@@ -108,7 +108,7 @@ class UserController extends Controller
         $data['is_active'] = $request->boolean('is_active', true);
 
         if ($user->id === $request->user()->id) {
-            $data['role'] = User::ROLE_SUPER_ADMIN;
+            $data['role'] = User::ROLE_ADMIN;
             $data['is_active'] = true;
         }
 

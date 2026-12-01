@@ -13,7 +13,7 @@ Aplikasi internal untuk memantau pelaksanaan kegiatan survei, target dan realisa
 - **Dashboard monitoring** — ringkasan kegiatan, capaian keseluruhan, capaian per tim, kegiatan yang memerlukan perhatian, aktivitas terbaru, dan peringkat tim.
 - **One Dashboard** - status pengendalian otomatis (selesai, berjalan sesuai jadwal, deadline ≤ 3 hari, melewati deadline, tidak diperbarui > 7 hari), pekerjaan prioritas, rekap rapat pimpinan Senin per tim, aspek pengendalian, mekanisme mingguan, dan lima aturan wajib.
 - **Pembagian tugas 2027** — daftar 27 pegawai (nama samaran), 6 tim kerja, 154 butir tugas, pencarian, filter tim, dan rincian tugas per pegawai.
-- **Monitoring survei** — daftar, pencarian, filter tim/status/jenis/periode, detail kegiatan, riwayat realisasi, catatan progres, penyelesaian kegiatan, dan pengelolaan data oleh Super Admin.
+- **Monitoring survei** — daftar, pencarian, filter tim/status/jenis/periode, detail kegiatan, riwayat realisasi, catatan progres, penyelesaian kegiatan, dan pengelolaan data oleh Admin.
 - **Data tim** — anggota tim, jumlah kegiatan, total target/realisasi, rata-rata capaian, SPS, dan halaman drill-down per tim.
 - **Smart Performance Score (SPS)** — perhitungan target, ketepatan waktu, kualitas, dan kedisiplinan pelaporan dengan normalisasi bobot bila ada komponen yang belum tersedia.
 - **Leaderboard** — peringkat tim yang memenuhi syarat, tim yang belum dapat dinilai, kartu tim terbaik dan tim yang perlu perbaikan, serta penyimpanan snapshot SPS.
@@ -43,10 +43,9 @@ Aplikasi internal untuk memantau pelaksanaan kegiatan survei, target dan realisa
 
 | Peran | Akses Utama |
 |---|---|
-| **Super Admin** | Seluruh data, pengguna, tim, survei, target, tenggat, indikator, penilaian, import, dan audit log. |
-| **Kepala BPS** | Dashboard, monitoring survei, data tim, leaderboard, laporan, dan ekspor (baca-saja). |
+| **Admin** | Seluruh data lintas tim, pengguna, tim, survei, target, tenggat, indikator, penilaian, import, dan audit log. |
 | **Ketua Tim** | Survei timnya, input realisasi, catatan progres, penyelesaian kegiatan, laporan, dan skor timnya. |
-| **Operator** | Input realisasi sesuai penugasan, catatan progres, dan laporan tim. |
+| **Anggota Tim** | Input realisasi sesuai penugasan, catatan progres, dan laporan tim. |
 
 Akun nonaktif tidak dapat masuk. Percobaan login dibatasi 5 kali per menit per kombinasi akun/IP.
 
@@ -58,18 +57,17 @@ Jalankan seeder terlebih dahulu, lalu masuk melalui halaman `/login` menggunakan
 
 | Peran | Username | Kata Sandi |
 |---|---|---|
-| Super Admin | `admin` | `admin123` |
-| Kepala BPS | `kepala` | `kepala123` |
+| Admin | `admin` | `admin123` |
 | Ketua Tim Statistik Sosial | `ketua.sosial` | `ketua123` |
 | Ketua Tim Statistik Produksi | `ketua.produksi` | `ketua123` |
 | Ketua Tim Neraca Wilayah dan Analisis Statistik | `ketua.neraca` | `ketua123` |
 | Ketua Tim Integrasi Pengolahan dan Diseminasi Statistik | `ketua.ipds` | `ketua123` |
 | Ketua Tim Umum dan Kepegawaian | `ketua.umum` | `ketua123` |
-| Operator Statistik Sosial | `operator.sosial` | `operator123` |
-| Operator Statistik Produksi | `operator.produksi` | `operator123` |
-| Operator Neraca Wilayah | `operator.neraca` | `operator123` |
-| Operator Pengolahan Data | `operator.ipds` | `operator123` |
-| Operator Umum dan Keuangan | `operator.umum` | `operator123` |
+| Anggota Statistik Sosial | `anggota.sosial` | `anggota123` |
+| Anggota Statistik Produksi | `anggota.produksi` | `anggota123` |
+| Anggota Neraca Wilayah | `anggota.neraca` | `anggota123` |
+| Anggota Pengolahan Data | `anggota.ipds` | `anggota123` |
+| Anggota Umum dan Keuangan | `anggota.umum` | `anggota123` |
 
 > **Penting:** ganti seluruh kata sandi demo sebelum aplikasi digunakan di lingkungan produksi.
 
@@ -152,8 +150,8 @@ SPS = (Target × 50%) + (Ketepatan Waktu × 25%) + (Kualitas × 15%) + (Kedisipl
 |---|---:|---|
 | Pencapaian target | 50% | Total realisasi terhadap total target, dibatasi maksimal 100%. |
 | Ketepatan waktu | 25% | Progres aktual dibandingkan jadwal linier; kegiatan selesai tepat waktu bernilai 100; keterlambatan dikenakan penalti proporsional. |
-| Kualitas hasil | 15% | Dinilai manual oleh Super Admin per tim dan periode. |
-| Kedisiplinan pelaporan | 10% | Dinilai manual oleh Super Admin per tim dan periode. |
+| Kualitas hasil | 15% | Dinilai manual oleh Admin per tim dan periode. |
+| Kedisiplinan pelaporan | 10% | Dinilai manual oleh Admin per tim dan periode. |
 
 Ketentuan tambahan:
 
@@ -172,7 +170,7 @@ Nilai SPS dapat dihitung untuk kegiatan dengan tim sebagai penanggung jawab utam
 
 ### Import Excel
 
-1. Masuk sebagai **Super Admin**.
+1. Masuk sebagai **Admin**.
 2. Buka **Pengaturan → Import Data**.
 3. Unduh template Excel.
 4. Isi data sesuai kolom template, lalu unggah berkas.

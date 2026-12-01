@@ -78,7 +78,7 @@ class TeamController extends Controller
         $result = $sps->calculateTeam($team, $period);
         $assessment = $team->qualityAssessments->firstWhere('period', $period);
         $availableUsers = User::query()
-            ->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_OPERATOR])
+            ->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_ANGGOTA])
             ->where('is_active', true)
             ->whereNotIn('id', $team->members->pluck('id'))
             ->orderBy('name')
@@ -90,7 +90,7 @@ class TeamController extends Controller
     public function edit(Team $team)
     {
         $leaders = User::query()
-            ->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_SUPER_ADMIN])
+            ->whereIn('role', [User::ROLE_KETUA_TIM, User::ROLE_ADMIN])
             ->where('is_active', true)
             ->orderBy('name')
             ->get();

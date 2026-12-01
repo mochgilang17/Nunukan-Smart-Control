@@ -11,19 +11,16 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    public const ROLE_SUPER_ADMIN = 'super_admin';
-
-    public const ROLE_KEPALA = 'kepala';
+    public const ROLE_ADMIN = 'admin';
 
     public const ROLE_KETUA_TIM = 'ketua_tim';
 
-    public const ROLE_OPERATOR = 'operator';
+    public const ROLE_ANGGOTA = 'anggota';
 
     public const ROLES = [
-        self::ROLE_SUPER_ADMIN => 'Super Admin',
-        self::ROLE_KEPALA => 'Kepala BPS',
+        self::ROLE_ADMIN => 'Admin',
         self::ROLE_KETUA_TIM => 'Ketua Tim',
-        self::ROLE_OPERATOR => 'Operator',
+        self::ROLE_ANGGOTA => 'Anggota Tim',
     ];
 
     protected $fillable = [
@@ -71,14 +68,9 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    public function isSuperAdmin(): bool
+    public function isAdmin(): bool
     {
-        return $this->role === self::ROLE_SUPER_ADMIN;
-    }
-
-    public function isKepala(): bool
-    {
-        return $this->role === self::ROLE_KEPALA;
+        return $this->role === self::ROLE_ADMIN;
     }
 
     public function isKetuaTim(): bool
@@ -86,24 +78,27 @@ class User extends Authenticatable
         return $this->role === self::ROLE_KETUA_TIM;
     }
 
-    public function isOperator(): bool
+    public function isAnggota(): bool
     {
-        return $this->role === self::ROLE_OPERATOR;
+        return $this->role === self::ROLE_ANGGOTA;
     }
 
+    /**
+     * Admin memiliki akses penuh ke seluruh data lintas tim.
+     */
     public function isExecutive(): bool
     {
-        return $this->isSuperAdmin() || $this->isKepala();
+        return $this->isAdmin();
     }
 
     public function canManageOperational(): bool
     {
-        return $this->isSuperAdmin();
+        return $this->isAdmin();
     }
 
     public function canUpdateRealization(): bool
     {
-        return in_array($this->role, [self::ROLE_SUPER_ADMIN, self::ROLE_KETUA_TIM, self::ROLE_OPERATOR], true);
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_KETUA_TIM, self::ROLE_ANGGOTA], true);
     }
 
     public function roleLabel(): string

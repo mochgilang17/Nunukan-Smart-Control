@@ -10,7 +10,7 @@
             <p class="page-subtitle">Kelola target, realisasi, jadwal, dan status seluruh kegiatan survei BPS Kabupaten Nunukan.</p>
         </div>
         <div class="page-actions">
-            @if(auth()->user()->isSuperAdmin())
+            @if(auth()->user()->isAdmin())
                 <a href="{{ route('surveys.create') }}" class="btn btn-primary">
                     <x-icon name="plus" :size="15" /> Tambah Survei
                 </a>
@@ -87,7 +87,7 @@
 
         @if($surveys->isEmpty())
             <x-empty icon="clipboard" title="Tidak ada kegiatan survei" text="Belum ada data yang sesuai dengan filter. Ubah filter atau tambahkan kegiatan baru.">
-                @if(auth()->user()->isSuperAdmin())
+                @if(auth()->user()->isAdmin())
                     <a href="{{ route('surveys.create') }}" class="btn btn-primary btn-sm mt-3">
                         <x-icon name="plus" :size="14" /> Tambah Survei
                     </a>
@@ -140,7 +140,7 @@
                                         <a href="{{ route('surveys.show', $survey) }}" class="btn-icon" title="Detail">
                                             <x-icon name="eye" :size="15" />
                                         </a>
-                                        @if(auth()->user()->isSuperAdmin())
+                                        @if(auth()->user()->isAdmin())
                                             <a href="{{ route('surveys.edit', $survey) }}" class="btn-icon" title="Edit">
                                                 <x-icon name="pencil" :size="14" />
                                             </a>

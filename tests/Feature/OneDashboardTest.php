@@ -26,7 +26,7 @@ class OneDashboardTest extends TestCase
 
         $user = User::factory()->create([
             'username' => 'pimpinan.uji',
-            'role' => User::ROLE_SUPER_ADMIN,
+            'role' => User::ROLE_ADMIN,
             'is_active' => true,
         ]);
 
